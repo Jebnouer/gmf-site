@@ -1,10 +1,14 @@
 const $=s=>[...document.querySelectorAll(s)], el=(t,v)=>Object.assign(document.createElement(t),v);
 const list=document.getElementById('list');
-fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+// Новини беруться напряму з GitHub, тому не витрачають кредити Netlify
+const RAW='https://raw.githubusercontent.com/Jebnouer/gmf-site/main/';
+const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(r.status); return r.json()}).then(data=>({data,url}));
+load(RAW+'news.json').catch(()=>load('news.json')).then(({data,url})=>{
+  const base=url.startsWith(RAW)?RAW:'';
   const news=data.filter(n=>n.title).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   for(const n of news){
     const a=el('article',{});
-    if(n.image) a.append(el('img',{src:n.image,alt:''}));
+    if(n.image) a.append(el('img',{loading:'lazy',alt:'',src:base+n.image.replace(/^\//,'')}));
     a.append(el('time',{textContent:String(n.date||'').split('-').reverse().join('.')}),el('h3',{textContent:n.title}),el('p',{textContent:n.text||''}));
     list.append(a);
   }

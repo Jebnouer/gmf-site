@@ -1,0 +1,4 @@
+# Не оновлювати сайт, якщо змінилися лише новини
+[build]
+  publish = "."
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . ":(exclude)news.json" ":(exclude)img/news"'
