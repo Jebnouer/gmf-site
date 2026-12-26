@@ -27,3 +27,20 @@ function show(){
   scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',show); show();
+
+// Фото новин на весь екран
+const box=el('dialog',{className:'lightbox'}), big=el('img',{alt:'Фото новини'});
+const close=el('button',{type:'button',textContent:'×'});
+close.setAttribute('aria-label','Закрити');
+box.append(close,big); document.body.append(box);
+const zoom=e=>{
+  const img=e.target.closest('img');
+  if(!img) return;
+  if(e.type==='keydown'&&e.key!=='Enter') return;
+  e.preventDefault(); big.src=img.src; box.showModal();
+};
+list.addEventListener('click',zoom);
+list.addEventListener('keydown',zoom);
+new MutationObserver(()=>list.querySelectorAll('img').forEach(i=>i.tabIndex=0)).observe(list,{childList:true,subtree:true});
+box.addEventListener('click',()=>box.close());
+addEventListener('hashchange',()=>box.close());
