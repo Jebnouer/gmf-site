@@ -1,6 +1,5 @@
 const $=s=>[...document.querySelectorAll(s)], el=(t,v)=>Object.assign(document.createElement(t),v);
 const list=document.getElementById('list');
-// Новини беруться напряму з GitHub, тому не витрачають кредити Netlify
 const RAW='https://raw.githubusercontent.com/Jebnouer/gmf-site/main/';
 const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(r.status); return r.json()}).then(data=>({data,url}));
 load(RAW+'news.json').catch(()=>load('news.json')).then(({data,url})=>{
@@ -32,7 +31,6 @@ function show(){
 }
 addEventListener('hashchange',show); show();
 
-// Фото новин на весь екран
 const box=el('dialog',{className:'lightbox'}), big=el('img',{alt:'Фото новини'});
 const close=el('button',{type:'button',textContent:'×'});
 close.setAttribute('aria-label','Закрити');
