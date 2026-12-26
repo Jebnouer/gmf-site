@@ -54,3 +54,14 @@ main{width:100%;flex:1 0 auto}main:not(:has(>:not([hidden]))){display:none}
 footer{flex:1 0 auto}
 @media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 .news p{white-space:pre-line}
+/* Новини */
+.news{gap:24px}
+.news article{display:flex;flex-direction:column;background:#fff;border:1px solid #eadde0;border-radius:16px;overflow:hidden;padding:0 22px 20px;box-shadow:0 4px 16px #0000000f;transition:.25s}
+.news article:hover{transform:translateY(-4px);box-shadow:0 12px 28px #a10c2526}
+.news article img{width:calc(100% + 44px);max-width:none;height:200px;margin:0 -22px;border-radius:0}
+.news time{align-self:flex-start;margin-top:18px;background:var(--red);color:#fff;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:99px}
+.news h3{margin:.6em 0 .3em}.news article p{margin:0;overflow-wrap:anywhere}
+.news article:first-child{grid-column:1/-1;border-top:6px solid var(--red)}
+.news article:first-child img{height:clamp(220px,38vw,420px)}
+.news article:first-child h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.news>p{grid-column:1/-1;text-align:center;padding:48px 16px;margin:0;border:2px dashed #d9bcc2;border-radius:16px;background:var(--tint);color:#666}
