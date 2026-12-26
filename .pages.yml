@@ -1,0 +1,14 @@
+media:
+  input: img/news
+  output: img/news
+content:
+  - name: news
+    label: Новини
+    type: file
+    path: news.json
+    list: true
+    fields:
+      - { name: title, label: Заголовок, type: string, required: true }
+      - { name: date, label: Дата, type: date, required: true }
+      - { name: text, label: Текст, type: text }
+      - { name: image, label: Фото, type: image }
