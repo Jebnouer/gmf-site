@@ -1,13 +1,15 @@
 const $=s=>[...document.querySelectorAll(s)], el=(t,v)=>Object.assign(document.createElement(t),v);
 const list=document.getElementById('list');
-const news=[...(window.NEWS||[])].sort((a,b)=>b.date.localeCompare(a.date));
-for(const n of news){
-  const a=el('article',{});
-  if(n.image) a.append(el('img',{src:n.image,alt:''}));
-  a.append(el('time',{textContent:n.date.split('-').reverse().join('.')}),el('h3',{textContent:n.title}),el('p',{textContent:n.text}));
-  list.append(a);
-}
-if(!news.length) list.append(el('p',{textContent:'Поки що новин немає.'}));
+fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  const news=data.filter(n=>n.title).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  for(const n of news){
+    const a=el('article',{});
+    if(n.image) a.append(el('img',{src:n.image,alt:''}));
+    a.append(el('time',{textContent:String(n.date||'').split('-').reverse().join('.')}),el('h3',{textContent:n.title}),el('p',{textContent:n.text||''}));
+    list.append(a);
+  }
+  if(!news.length) list.append(el('p',{textContent:'Поки що новин немає.'}));
+}).catch(()=>list.append(el('p',{textContent:'Не вдалося завантажити новини.'})));
 const specs=$('.spec').map(e=>e.id);
 function show(){
   let h=location.hash.slice(1)||'top';
